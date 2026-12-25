@@ -46,7 +46,7 @@ figcaption { margin-top: 12px; color: var(--soft); font-size: 1rem; }
 .build { background: #dcd9bf; }
 .build-grid { display: grid; grid-template-columns: 300px 300px minmax(0,1fr); gap: 32px; align-items: start; }
 .build-grid > div { padding-left: 28px; }
-.phone img { width: 100%; border-radius: 30px; border: 5px solid #14160f; background: #14160f; }
+.phone img { width: 100%; border-radius: 10px; border: 1px solid rgba(20,22,15,.35); background: #14160f; }
 .kit { margin-top: 26px; border-top: 1px solid var(--ink); }
 .kit div { display: grid; grid-template-columns: 7.2em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid #8b8a70; }
 .kit dt { font-family: var(--caslon); font-style: italic; }
@@ -101,7 +101,7 @@ footer a { color: var(--ink); }
   main > section { padding: 60px 0; }
   .sight, .weather .wrap, .play, .legend, #privacy-section .wrap { grid-template-columns: minmax(0,1fr); gap: 32px; }
   .build-grid { gap: 14px; }
-  .phone img { border-width: 3px; border-radius: 16px; }
+  .phone img { border-radius: 8px; }
   .legend li { grid-template-columns: 84px 1fr; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
