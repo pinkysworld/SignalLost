@@ -3,414 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Signal Lost — Tactical Radio Strategy Game for iOS</title>
+    <title>Signal Lost: Tactical Radio Strategy Game for iOS</title>
     <meta name="description" content="Build relay stations, fight the elements, and restore communication across the wilderness. A puzzle-strategy game for iPhone and iPad, in development and not yet available.">
-    <meta name="theme-color" content="#1a1a2e">
-    <meta property="og:title" content="Signal Lost — Tactical Radio Strategy Game">
+    <meta name="theme-color" content="#f3f0df">
+    <meta property="og:title" content="Signal Lost: Tactical Radio Strategy Game">
     <meta property="og:description" content="Build relay stations, fight the elements, and restore communication across the wilderness.">
     <meta property="og:type" content="website">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #0d0d1a;
-            --bg-secondary: #141428;
-            --bg-card: #1a1a2e;
-            --bg-card-hover: #22223a;
-            --accent: #e8a030;
-            --accent-glow: rgba(232, 160, 48, 0.15);
-            --text-primary: #e8e6e0;
-            --text-secondary: #9a9890;
-            --text-dim: #605e58;
-            --border: #2a2a40;
-            --signal-green: #4ade80;
-            --signal-blue: #60a5fa;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* --- Nav --- */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            background: rgba(13, 13, 26, 0.85);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
-            padding: 0 2rem;
-        }
-        .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 60px;
-        }
-        .nav-logo {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--accent);
-            text-decoration: none;
-            letter-spacing: 0.05em;
-        }
-        .nav-logo span { color: var(--text-dim); }
-        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--text-primary); }
-
-        /* --- Hero --- */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 6rem 2rem 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(ellipse at 50% 40%, rgba(232, 160, 48, 0.06) 0%, transparent 60%),
-                        radial-gradient(ellipse at 30% 70%, rgba(96, 165, 250, 0.04) 0%, transparent 50%);
-            pointer-events: none;
-        }
-        .hero-content { position: relative; max-width: 700px; }
-        .hero-badge {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--accent);
-            border: 1px solid rgba(232, 160, 48, 0.3);
-            padding: 0.35rem 1rem;
-            border-radius: 100px;
-            margin-bottom: 1.5rem;
-            background: var(--accent-glow);
-        }
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 1.25rem;
-            letter-spacing: -0.02em;
-        }
-        .hero h1 em {
-            font-style: normal;
-            color: var(--accent);
-        }
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-secondary);
-            max-width: 520px;
-            margin: 0 auto 2.5rem;
-            line-height: 1.7;
-        }
-        .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.85rem 1.75rem;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.25s;
-            cursor: pointer;
-            border: none;
-        }
-        .btn-primary {
-            background: var(--accent);
-            color: #1a1a2e;
-        }
-        .btn-primary:hover {
-            background: #f0b048;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(232, 160, 48, 0.25);
-        }
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-        }
-        .btn-secondary:hover {
-            border-color: var(--text-dim);
-            background: var(--bg-card);
-        }
-        .btn svg { width: 20px; height: 20px; }
-
-        /* --- Sections --- */
-        section {
-            padding: 5rem 2rem;
-        }
-        .section-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        .section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-        }
-        .section-title {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-            letter-spacing: -0.01em;
-        }
-        .section-desc {
-            color: var(--text-secondary);
-            max-width: 560px;
-            font-size: 1.05rem;
-            line-height: 1.7;
-            margin-bottom: 3rem;
-        }
-
-        /* --- Features Grid --- */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.25rem;
-        }
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.75rem;
-            transition: all 0.25s;
-        }
-        .feature-card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(232, 160, 48, 0.2);
-            transform: translateY(-2px);
-        }
-        .feature-icon {
-            font-size: 1.75rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-        .feature-card h3 {
-            font-size: 1.05rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-        .feature-card p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        /* --- Biomes --- */
-        .biomes-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.25rem;
-        }
-        .biome-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            transition: all 0.25s;
-        }
-        .biome-card:hover {
-            background: var(--bg-card-hover);
-            transform: translateY(-2px);
-        }
-        .biome-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
-        .biome-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
-        .biome-card p {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-
-        /* --- Equipment --- */
-        .equip-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-        }
-        .equip-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.25rem;
-            text-align: center;
-        }
-        .equip-item .equip-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-bottom: 0.5rem;
-        }
-        .equip-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
-        .equip-item p { color: var(--text-secondary); font-size: 0.8rem; }
-
-        /* --- Stats --- */
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1.5rem;
-            margin: 3rem 0;
-            text-align: center;
-        }
-        .stat-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent);
-            display: block;
-        }
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            margin-top: 0.25rem;
-        }
-
-        /* --- Privacy Banner --- */
-        .privacy-banner {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2.5rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-            max-width: 800px;
-        }
-        .privacy-banner .shield { font-size: 2rem; flex-shrink: 0; }
-        .privacy-banner h3 { margin-bottom: 0.5rem; }
-        .privacy-banner p { color: var(--text-secondary); font-size: 0.9rem; }
-        .privacy-list {
-            list-style: none;
-            margin-top: 0.75rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem 1.5rem;
-        }
-        .privacy-list li {
-            color: var(--signal-green);
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-        .privacy-list li::before {
-            content: '✓ ';
-        }
-
-        /* --- Footer --- */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 3rem 2rem;
-        }
-        .footer-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .footer-left {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-        }
-        .footer-left a { color: var(--text-secondary); text-decoration: none; }
-        .footer-left a:hover { color: var(--text-primary); }
-        .footer-links { display: flex; gap: 1.5rem; }
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: var(--text-primary); }
-
-        /* --- Responsive --- */
-        @media (max-width: 640px) {
-            .nav-links { gap: 1rem; }
-            .privacy-banner { flex-direction: column; }
-            .footer-inner { flex-direction: column; text-align: center; }
-            .features-grid { grid-template-columns: 1fr; }
-            section { padding: 3.5rem 1.25rem; }
-        }
-
-        /* --- Animations --- */
-        @media (prefers-reduced-motion: no-preference) {
-            .fade-in {
-                opacity: 0;
-                transform: translateY(20px);
-                animation: fadeUp 0.6s ease forwards;
-            }
-            @keyframes fadeUp {
-                to { opacity: 1; transform: translateY(0); }
-            }
-            .delay-1 { animation-delay: 0.1s; }
-            .delay-2 { animation-delay: 0.2s; }
-            .delay-3 { animation-delay: 0.3s; }
-        }
-
-        /* --- Signal animation --- */
-        .signal-bar {
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg,
-                transparent 0%,
-                var(--accent) 20%,
-                var(--accent) 30%,
-                transparent 50%,
-                transparent 100%
-            );
-            background-size: 200% 100%;
-            animation: signalSweep 3s ease-in-out infinite;
-            margin: 3rem 0;
-            opacity: 0.5;
-        }
-        @keyframes signalSweep {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-    </style>
+    <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div role="note" style="background:#7a4b00;color:#fff;text-align:center;padding:10px 16px;font-weight:600;position:relative;z-index:1000">In development – not yet available. Signal Lost is not in the App Store yet; content, features and price are not final.</div>
+<div role="note" class="status">In development – not yet available. Signal Lost is not in the App Store yet; content, features and price are not final.</div>
 
 <nav>
     <div class="nav-inner">
-        <a href="#" class="nav-logo">SIGNAL<span>_</span>LOST</a>
+        <a href="#" class="nav-logo">Signal Lost</a>
         <div class="nav-links">
             <a href="#features">Features</a>
             <a href="#biomes">Biomes</a>
@@ -420,175 +26,107 @@
     </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero">
-    <div class="hero-content">
-        <span class="hero-badge fade-in">Strategy game for iOS · in development</span>
-        <h1 class="fade-in delay-1">Build the signal.<br>Beat the clock.<br><em>Save every voice.</em></h1>
-        <p class="fade-in delay-2">Place relay stations, manage power systems, and fight the elements to restore radio communication across the wilderness. A handcrafted tactical puzzle for iPhone and iPad.</p>
-        <div class="cta-group fade-in delay-3">
-            <span class="btn btn-primary">In development – not yet available</span>
-            <a href="#features" class="btn btn-secondary">Learn More</a>
-        </div>
-    </div>
-</section>
+<main>
+<header class="sheet">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn contour map. A radio link runs from an outpost over two relay stations on high ground to a settlement. The direct path is blocked by a ridge.">
+    <image href="img/contours.svg" width="1600" height="900"/>
+    <path d="M860.0 498.0L913.7 529.0L913.7 591.0L860.0 622.0L806.3 591.0L806.3 529.0Z M980.0 200.0L1033.7 231.0L1033.7 293.0L980.0 324.0L926.3 293.0L926.3 231.0Z M1220.0 350.0L1273.7 381.0L1273.7 443.0L1220.0 474.0L1166.3 443.0L1166.3 381.0Z M1300.0 593.0L1353.7 624.0L1353.7 686.0L1300.0 717.0L1246.3 686.0L1246.3 624.0Z" fill="#f3f0df" fill-opacity=".72" stroke="#22281f" stroke-width="1.5"/>
+    <path d="M860 560L1300 655" stroke="#22281f" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <path d="M860 560L980 262L1220 412L1300 655" fill="none" stroke="#a8261c" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M860.0 520.0L894.6 540.0L894.6 580.0L860.0 600.0L825.4 580.0L825.4 540.0Z M980.0 222.0L1014.6 242.0L1014.6 282.0L980.0 302.0L945.4 282.0L945.4 242.0Z M1220.0 372.0L1254.6 392.0L1254.6 432.0L1220.0 452.0L1185.4 432.0L1185.4 392.0Z M1300.0 615.0L1334.6 635.0L1334.6 675.0L1300.0 695.0L1265.4 675.0L1265.4 635.0Z" fill="#f3f0df"/>
+    <path transform="translate(860 560)" d="M-32 14V-4L-20-15L-8-4V14ZM-2 14V0L11-12L24 0V14Z" fill="#22281f"/><g transform="translate(980 272)" fill="none" stroke="#22281f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-13 18L0-24L13 18M-8 2H8M-10 10H10"/><path d="M-13-34a18 18 0 0 0 0 20M13-34a18 18 0 0 1 0 20" stroke="#a8261c"/></g><g transform="translate(1220 422)" fill="none" stroke="#22281f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-13 18L0-24L13 18M-8 2H8M-10 10H10"/><path d="M-13-34a18 18 0 0 0 0 20M13-34a18 18 0 0 1 0 20" stroke="#a8261c"/></g><path transform="translate(1300 655)" d="M-32 14V-4L-20-15L-8-4V14ZM-2 14V0L11-12L24 0V14Z" fill="#22281f"/>
+    <g font-size="25" stroke="#e6e3cd" stroke-width="6" paint-order="stroke" stroke-linejoin="round"><text x="860" y="654" text-anchor="middle">outpost</text><text x="1056" y="250">relay</text><text x="1296" y="404">relay</text><text x="1300" y="750" text-anchor="middle">settlement</text></g>
+  </svg>
+  <div class="cartouche">
+    <h1>Signal Lost</h1>
+    <p>Place relay stations, manage power systems, and fight the elements to restore radio communication across the wilderness.</p>
+    <p>A handcrafted tactical puzzle for iPhone and iPad.</p>
+    <p class="state">In development – not yet available</p>
+  </div>
+  <p class="credit">Illustration, not a screenshot</p>
+</header>
 
-<div class="signal-bar"></div>
-
-<!-- Features -->
 <section id="features">
-    <div class="section-inner">
-        <p class="section-label">Gameplay</p>
-        <h2 class="section-title">More than a puzzle. A survival network.</h2>
-        <p class="section-desc">Every settlement depends on your signal chain. Design modular relay stations, adapt to dynamic weather, and keep the network alive against the elements.</p>
-
-        <div class="features-grid">
-            <div class="feature-card">
-                <span class="feature-icon">📡</span>
-                <h3>Realistic Signal Propagation</h3>
-                <p>Radio signals follow line-of-sight physics. Terrain blocks, distance attenuates, and weather disrupts. Build multi-hop relay chains to reach isolated settlements.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">🔧</span>
-                <h3>Modular Equipment System</h3>
-                <p>Configure each station with 5 component types — transmitters, antennas, power sources, housing, and frequency modules. Every combination creates a different strategy.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">⛈️</span>
-                <h3>Dynamic Weather &amp; Day/Night</h3>
-                <p>Thunderstorms double signal attenuation. Solar panels die at night. Wind turbines thrive in storms. Adapt your network to survive every condition.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">🗺️</span>
-                <h3>Campaign Maps</h3>
-                <p>Chapters of handcrafted maps with escalating difficulty. Earn up to 3 stars per map. Unlock new biomes and equipment as you progress.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">🎲</span>
-                <h3>Daily Challenges</h3>
-                <p>A new procedurally-generated map every day. Compete on Game Center leaderboards to prove you're the best network operator.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">🔒</span>
-                <h3>Privacy First</h3>
-                <p>No ads. No tracking. No analytics. No in-app purchases planned. Your data stays on your device.</p>
-            </div>
-        </div>
-
-        <div class="stats-row">
-            <div>
-                <span class="stat-value">4</span>
-                <span class="stat-label">Unique Biomes</span>
-            </div>
-            <div>
-                <span class="stat-value">∞</span>
-                <span class="stat-label">Daily Challenges</span>
-            </div>
-            <div>
-                <span class="stat-value">16</span>
-                <span class="stat-label">Achievements</span>
-            </div>
-        </div>
+  <div class="wrap sight">
+    <div>
+      <h2>If a mountain is in the way, go over it</h2>
+      <p class="lead">Radio signals in the game follow line of sight. Terrain blocks them, distance weakens them and weather disrupts them.</p>
+      <p>To reach an isolated settlement you build a chain of relay stations, hop by hop. Every settlement depends on that chain.</p>
     </div>
+    <figure class="profile">
+    <svg viewBox="0 0 640 330" role="img" aria-label="Terrain in cross-section. A ridge blocks the straight line between two places. A relay station on top of the ridge sees both.">
+      <path d="M0 282C60 276 90 270 130 262C190 248 215 170 262 122C285 98 305 92 325 104C352 122 362 168 398 196C440 228 500 250 560 256L640 262V330H0Z" fill="#cbbf97" stroke="#22281f" stroke-width="2"/>
+      <path d="M70 248L560 236" stroke="#22281f" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+      <path d="M70 248L300 44L560 236" fill="none" stroke="#a8261c" stroke-width="4" stroke-linejoin="round"/>
+      <g fill="none" stroke="#22281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M288 98L300 44L312 98M292 80H308"/><path d="M70 274V248M560 256V236"/></g>
+      <circle cx="70" cy="246" r="6"/><circle cx="560" cy="234" r="6"/><circle cx="300" cy="42" r="6" fill="#a8261c"/>
+      <g font-size="23"><text x="322" y="42">relay on the ridge</text><text x="70" y="312" text-anchor="middle">outpost</text><text x="560" y="300" text-anchor="middle">settlement</text><text x="300" y="292" text-anchor="middle">blocked</text></g>
+    </svg>
+    <figcaption>Illustration: the same two places, without and with a relay.</figcaption></figure>
+  </div>
 </section>
 
-<div class="signal-bar"></div>
+<section class="build" id="equipment">
+  <div class="wrap build-grid">
+    <figure class="phone"><img src="img/alpine.webp" width="800" height="1739" loading="lazy" alt="Planning phase on an alpine hex map with forest, rock and frozen water, and a panel for choosing station parts"><figcaption>Planning on an alpine map</figcaption></figure>
+    <figure class="phone"><img src="img/desert.webp" width="800" height="1739" loading="lazy" alt="Planning phase on a desert hex map with sand and oasis tiles around a station"><figcaption>Planning in the desert</figcaption></figure>
+    <div>
+      <h2>You put each station together</h2>
+      <p>A station has five parts. What you choose decides how far it reaches and what it survives.</p>
+      <dl class="kit">
+        <div><dt>Transmitter</dt><dd>5W to 25W <span>Basic to high-power output</span></dd></div>
+        <div><dt>Antenna</dt><dd>Dipole, Yagi or dish <span>Omni to directional gain</span></dd></div>
+        <div><dt>Power</dt><dd>Battery, solar or wind <span>Each excels in different weather</span></dd></div>
+        <div><dt>Housing</dt><dd>Open to hardened <span>Trade cost for durability</span></dd></div>
+        <div><dt>Frequency</dt><dd>VHF, UHF or HF <span>Range vs. weather resistance</span></dd></div>
+      </dl>
+      <p style="margin-top:20px">Both screenshots come from a development build. The game may look different when it is finished.</p>
+    </div>
+  </div>
+</section>
 
-<!-- Biomes -->
 <section id="biomes">
-    <div class="section-inner">
-        <p class="section-label">Environments</p>
-        <h2 class="section-title">Four biomes. Four new challenges.</h2>
-        <p class="section-desc">Each environment changes how you build, plan, and survive. Unique terrain, weather patterns, and visual design across every biome.</p>
-
-        <div class="biomes-grid">
-            <div class="biome-card">
-                <span class="biome-emoji">🏔️</span>
-                <h3>Alpine</h3>
-                <p>High ridges and broken valleys. Snow-covered peaks block signals. Mountain winds test your equipment at every turn.</p>
-            </div>
-            <div class="biome-card">
-                <span class="biome-emoji">🏜️</span>
-                <h3>Desert</h3>
-                <p>Heat shimmer and exposed mesas. Sand dunes swallow signals. Solar panels thrive by day but leave you dark at night.</p>
-            </div>
-            <div class="biome-card">
-                <span class="biome-emoji">🌊</span>
-                <h3>Coastal</h3>
-                <p>Salt air, tides, and brittle cliffs. Fog banks disrupt transmissions. Balance deep-water crossings with fragile shoreline routes.</p>
-            </div>
-            <div class="biome-card">
-                <span class="biome-emoji">❄️</span>
-                <h3>Tundra</h3>
-                <p>Frozen ground under thin light. Ice storms cripple unprotected stations. The most demanding environment for any operator.</p>
-            </div>
-        </div>
-    </div>
+  <div class="wrap">
+    <h2>Four kinds of country</h2>
+    <p class="lead">Each has its own terrain and weather.</p>
+    <ul class="legend">
+      <li><svg viewBox="0 0 112 124" aria-hidden="true"><clipPath id="h1"><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z"/></clipPath><g clip-path="url(#h1)"><rect width="112" height="124" fill="#d5d9b6"/><path d="M8 92L38 40L54 66L74 28L106 92Z" fill="#a9a288" stroke="#22281f" stroke-width="2" stroke-linejoin="round"/><path d="M38 40L29 56L37 52L44 58L47 55ZM74 28L62 51L71 46L78 54L86 51Z" fill="#fff" stroke="#22281f" stroke-width="1.5" stroke-linejoin="round"/></g><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z" fill="none" stroke="#22281f" stroke-width="2.5"/></svg><div><h3>Alpine</h3><p>High ridges and broken valleys. Snow-covered peaks block signals, and mountain winds test your equipment.</p></div></li>
+      <li><svg viewBox="0 0 112 124" aria-hidden="true"><clipPath id="h2"><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z"/></clipPath><g clip-path="url(#h2)"><rect width="112" height="124" fill="#e8cc8c"/><g fill="none" stroke="#7a5f34" stroke-width="2.5" stroke-linecap="round"><path d="M-4 46Q24 24 50 46Q80 26 116 48"/><path d="M-10 72Q20 48 46 72Q78 50 116 74"/><path d="M-6 98Q26 74 54 98Q84 78 116 100"/></g></g><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z" fill="none" stroke="#22281f" stroke-width="2.5"/></svg><div><h3>Desert</h3><p>Heat shimmer and exposed mesas. Sand dunes swallow signals. Solar panels thrive by day but leave you dark at night.</p></div></li>
+      <li><svg viewBox="0 0 112 124" aria-hidden="true"><clipPath id="h3"><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z"/></clipPath><g clip-path="url(#h3)"><rect width="112" height="124" fill="#d9d3a4"/><path d="M112 0V124H20Q46 104 40 84Q34 66 58 52Q74 40 66 0Z" fill="#a9c9d2" stroke="#2d5f73" stroke-width="2.5"/><g fill="none" stroke="#2d5f73" stroke-width="1.5"><path d="M30 130Q60 106 54 86Q48 72 70 60Q88 48 80 0M44 130Q74 108 69 88Q64 78 84 68Q102 56 95 0"/></g></g><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z" fill="none" stroke="#22281f" stroke-width="2.5"/></svg><div><h3>Coastal</h3><p>Salt air, tides and brittle cliffs. Fog banks disrupt transmissions. Balance deep-water crossings with fragile shoreline routes.</p></div></li>
+      <li><svg viewBox="0 0 112 124" aria-hidden="true"><clipPath id="h4"><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z"/></clipPath><g clip-path="url(#h4)"><rect width="112" height="124" fill="#e9edea"/><g fill="none" stroke="#2d5f73" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 36L48 46L44 74L18 82M48 46L78 32L98 44M44 74L66 90L62 120M66 90L98 84"/><path d="M76 56V72M69 60L83 68M83 60L69 68M30 56V64M26.500 58L33.500 62M33.500 58L26.500 62"/></g></g><path d="M56.0 4.0L106.2 33.0L106.2 91.0L56.0 120.0L5.8 91.0L5.8 33.0Z" fill="none" stroke="#22281f" stroke-width="2.5"/></svg><div><h3>Tundra</h3><p>Frozen ground under thin light. Ice storms cripple unprotected stations. This is the most demanding of the four.</p></div></li>
+    </ul>
+  </div>
 </section>
 
-<div class="signal-bar"></div>
-
-<!-- Equipment Showcase -->
-<section id="equipment">
-    <div class="section-inner">
-        <p class="section-label">Engineering</p>
-        <h2 class="section-title">Five components. Infinite strategies.</h2>
-        <p class="section-desc">Every relay station you build is a unique combination of transmitter, antenna, power, housing, and frequency module.</p>
-
-        <div class="equip-grid">
-            <div class="equip-item">
-                <p class="equip-label">Transmitter</p>
-                <h4>5W → 25W</h4>
-                <p>Basic to high-power output</p>
-            </div>
-            <div class="equip-item">
-                <p class="equip-label">Antenna</p>
-                <h4>Dipole · Yagi · Dish</h4>
-                <p>Omni to directional gain</p>
-            </div>
-            <div class="equip-item">
-                <p class="equip-label">Power</p>
-                <h4>Battery · Solar · Wind</h4>
-                <p>Each excels in different weather</p>
-            </div>
-            <div class="equip-item">
-                <p class="equip-label">Housing</p>
-                <h4>Open → Hardened</h4>
-                <p>Trade cost for durability</p>
-            </div>
-            <div class="equip-item">
-                <p class="equip-label">Frequency</p>
-                <h4>VHF · UHF · HF</h4>
-                <p>Range vs. weather resistance</p>
-            </div>
-        </div>
-    </div>
+<section class="weather">
+  <div class="wrap">
+    <div><h2>Storms and darkness change the network</h2><p>Adapt your stations to each condition.</p></div>
+    <dl>
+      <div><dt>Thunderstorm</dt><dd>Signal attenuation doubles.</dd></div>
+      <div><dt>Night</dt><dd>Solar panels stop working.</dd></div>
+      <div><dt>Storm wind</dt><dd>Wind turbines thrive.</dd></div>
+    </dl>
+  </div>
 </section>
 
-<div class="signal-bar"></div>
+<section>
+  <div class="wrap play">
+    <div><h2>Campaign</h2><p>Handcrafted maps in chapters that get harder. You can earn up to 3 stars per map, and you unlock new biomes and equipment as you progress. There are 16 achievements.</p></div>
+    <div><h2>A new map every day</h2><p>The daily challenge is a procedurally generated map. Scores go to Game Center leaderboards.</p></div>
+  </div>
+</section>
 
-<!-- Privacy Section -->
 <section id="privacy-section">
-    <div class="section-inner">
-        <p class="section-label">Privacy</p>
-        <h2 class="section-title">Your game. Your data. Period.</h2>
-        <div class="privacy-banner">
-            <span class="shield">🛡️</span>
-            <div>
-                <h3>Zero data collection</h3>
-                <p>We believe your gaming experience should be private.</p>
-                <ul class="privacy-list">
-                    <li>No ads</li>
-                    <li>No tracking</li>
-                    <li>No analytics</li>
-                    <li>No in-app purchases</li>
-                    <li>No account required</li>
-                    <li>100% offline capable</li>
-                </ul>
-            </div>
-        </div>
+  <div class="wrap">
+    <h2>Your data stays on your device</h2>
+    <div>
+      <p class="lead">No ads, no tracking, no analytics, no data collection.</p>
+      <p>No in-app purchases are planned. You need no account, and the game is 100% offline capable.</p>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
     </div>
+  </div>
 </section>
+</main>
 
 <!-- Footer -->
 <footer>
@@ -603,7 +141,7 @@
     </div>
 <!-- Minh Nguyen Studios -->
 <div class="minh-studio" style="clear:both;margin:20px auto 0;text-align:center;font-size:13px;line-height:1.6">
-<a href="https://minh.systems/" aria-label="Minh Nguyen Studios" style="display:inline-block"><img src="https://minh.systems/brand/minh_studios_wortmarke_dunkel.svg" alt="Minh Nguyen Studios" width="240" height="52" style="display:block;margin:10px auto 6px;width:240px;max-width:80%;height:auto;border:0"></a>
+<a href="https://minh.systems/" aria-label="Minh Nguyen Studios" style="display:inline-block"><img src="img/minh_studios_wortmarke_hell.svg" alt="Minh Nguyen Studios" width="240" height="52" style="display:block;margin:10px auto 6px;width:240px;max-width:80%;height:auto;border:0"></a>
 <a href="https://minh.systems/impressum/" style="color:inherit">Impressum</a> · <a href="https://minh.systems/datenschutz/" style="color:inherit">Datenschutz</a>
 </div>
 </footer>
